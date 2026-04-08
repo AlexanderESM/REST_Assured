@@ -1,0 +1,29 @@
+<div>POST to http://localhost:8089/api/v1/users</div>
+
+<h4>Body</h4>
+<div>
+    <pre class="preformated-text">
+{
+    &quot;name&quot;: &quot;user_846d90ae&quot;,
+    &quot;email&quot;: &quot;user_846d90ae@test.com&quot;
+}    </pre>
+</div>
+
+<h4>Headers</h4>
+<div>
+        <div>Authorization: Bearer test-jwt-token-2024</div>
+        <div>Accept: application/json, application/javascript, text/javascript, text/json</div>
+        <div>X-Request-ID: 0ee0d870-d765-4b2a-8bc7-687adfe0b618</div>
+        <div>X-Correlation-ID: corr-6a4f6d28-1e2</div>
+        <div>Content-Type: application/json</div>
+</div>
+
+
+
+<h4>Curl</h4>
+<div>
+curl -v -X POST &#39;http://localhost:8089/api/v1/users&#39; -H &#39;Authorization: Bearer test-jwt-token-2024&#39; -H &#39;Accept: application/json, application/javascript, text/javascript, text/json&#39; -H &#39;X-Request-ID: 0ee0d870-d765-4b2a-8bc7-687adfe0b618&#39; -H &#39;X-Correlation-ID: corr-6a4f6d28-1e2&#39; -H &#39;Content-Type: application/json&#39; -d &#39;{
+    &quot;name&quot;: &quot;user_846d90ae&quot;,
+    &quot;email&quot;: &quot;user_846d90ae@test.com&quot;
+}&#39;
+</div>

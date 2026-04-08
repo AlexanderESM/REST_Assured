@@ -1,0 +1,29 @@
+<div>POST to http://localhost:8089/api/v1/users</div>
+
+<h4>Body</h4>
+<div>
+    <pre class="preformated-text">
+{
+    &quot;name&quot;: &quot;user_f1be2995&quot;,
+    &quot;email&quot;: &quot;user_f1be2995@test.com&quot;
+}    </pre>
+</div>
+
+<h4>Headers</h4>
+<div>
+        <div>Authorization: Bearer expired-token-xxx</div>
+        <div>Accept: application/json, application/javascript, text/javascript, text/json</div>
+        <div>X-Request-ID: 9fd77a8c-5378-4abe-97d1-834a2592b595</div>
+        <div>X-Correlation-ID: corr-5f1761ce-198</div>
+        <div>Content-Type: application/json</div>
+</div>
+
+
+
+<h4>Curl</h4>
+<div>
+curl -v -X POST &#39;http://localhost:8089/api/v1/users&#39; -H &#39;Authorization: Bearer expired-token-xxx&#39; -H &#39;Accept: application/json, application/javascript, text/javascript, text/json&#39; -H &#39;X-Request-ID: 9fd77a8c-5378-4abe-97d1-834a2592b595&#39; -H &#39;X-Correlation-ID: corr-5f1761ce-198&#39; -H &#39;Content-Type: application/json&#39; -d &#39;{
+    &quot;name&quot;: &quot;user_f1be2995&quot;,
+    &quot;email&quot;: &quot;user_f1be2995@test.com&quot;
+}&#39;
+</div>

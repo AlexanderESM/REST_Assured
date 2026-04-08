@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["id", "fromAccountId", "toAccountId", "amount", "status"],
+  "properties": {
+    "id": { "type": "integer" },
+    "fromAccountId": { "type": "integer" },
+    "toAccountId": { "type": "integer" },
+    "amount": { "type": "number" },
+    "status": { "type": "string", "enum": ["COMPLETED", "FAILED", "PENDING"] },
+    "idempotencyKey": { "type": ["string", "null"] }
+  },
+  "additionalProperties": false
+}

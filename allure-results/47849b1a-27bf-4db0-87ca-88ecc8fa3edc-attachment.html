@@ -1,0 +1,31 @@
+<div>POST to http://localhost:8089/api/v1/accounts</div>
+
+<h4>Body</h4>
+<div>
+    <pre class="preformated-text">
+{
+    &quot;userId&quot;: 1,
+    &quot;balance&quot;: 5000.0,
+    &quot;currency&quot;: &quot;RUB&quot;
+}    </pre>
+</div>
+
+<h4>Headers</h4>
+<div>
+        <div>Authorization: Bearer test-jwt-token-2024</div>
+        <div>Accept: application/json, application/javascript, text/javascript, text/json</div>
+        <div>X-Request-ID: 01fc8988-1ede-49e2-81bc-3523cfd92e89</div>
+        <div>X-Correlation-ID: corr-25426061-cb7</div>
+        <div>Content-Type: application/json</div>
+</div>
+
+
+
+<h4>Curl</h4>
+<div>
+curl -v -X POST &#39;http://localhost:8089/api/v1/accounts&#39; -H &#39;Authorization: Bearer test-jwt-token-2024&#39; -H &#39;Accept: application/json, application/javascript, text/javascript, text/json&#39; -H &#39;X-Request-ID: 01fc8988-1ede-49e2-81bc-3523cfd92e89&#39; -H &#39;X-Correlation-ID: corr-25426061-cb7&#39; -H &#39;Content-Type: application/json&#39; -d &#39;{
+    &quot;userId&quot;: 1,
+    &quot;balance&quot;: 5000.0,
+    &quot;currency&quot;: &quot;RUB&quot;
+}&#39;
+</div>

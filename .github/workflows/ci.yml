@@ -1,0 +1,122 @@
+name: Banking API Tests
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      test_suite:
+        description: 'Test suite to run'
+        required: false
+        default: 'all'
+        type: choice
+        options: [ all, smoke, positive, negative, advanced, resilience ]
+
+jobs:
+  # Manual trigger — runs selected suite only
+  manual-run:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+      - name: Run ${{ inputs.test_suite }} tests
+        run: |
+          if [ "${{ inputs.test_suite }}" = "all" ]; then
+            mvn test -q
+          else
+            mvn test -P${{ inputs.test_suite }} -q
+          fi
+      - name: Upload Allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-manual
+          path: allure-results/
+          retention-days: 5
+
+  # Automated pipeline — push/PR only
+  code-quality:
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+      - name: Spotless check
+        run: mvn spotless:check -q
+      - name: Compile
+        run: mvn compile test-compile -q
+
+  smoke-tests:
+    needs: code-quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+      - name: Run smoke tests
+        run: mvn test -Psmoke -q
+      - name: Upload Allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-smoke
+          path: allure-results/
+          retention-days: 5
+
+  regression-tests:
+    needs: smoke-tests
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [ positive, negative ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+      - name: Run ${{ matrix.suite }} tests
+        run: mvn test -P${{ matrix.suite }} -q
+      - name: Upload Allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-${{ matrix.suite }}
+          path: allure-results/
+          retention-days: 5
+
+  advanced-tests:
+    needs: regression-tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+      - name: Run advanced + resilience tests
+        run: mvn test -Paddvanced -q
+      - name: Upload Allure results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-advanced
+          path: allure-results/
+          retention-days: 5

@@ -1,0 +1,32 @@
+<div>POST to http://localhost:8089/api/v1/transfers</div>
+
+<h4>Body</h4>
+<div>
+    <pre class="preformated-text">
+{
+    &quot;fromAccountId&quot;: 3,
+    &quot;toAccountId&quot;: 7,
+    &quot;amount&quot;: 500.0
+}    </pre>
+</div>
+
+<h4>Headers</h4>
+<div>
+        <div>Authorization: Bearer test-jwt-token-2024</div>
+        <div>Accept: application/json, application/javascript, text/javascript, text/json</div>
+        <div>X-Request-ID: cdd2a8e0-f01a-411a-b9d2-a86db80d8e5c</div>
+        <div>X-Correlation-ID: corr-285e1754-8a5</div>
+        <div>Idempotency-Key: a16ca22f-a3f0-4442-b8ca-9a9786a0a3a0</div>
+        <div>Content-Type: application/json</div>
+</div>
+
+
+
+<h4>Curl</h4>
+<div>
+curl -v -X POST &#39;http://localhost:8089/api/v1/transfers&#39; -H &#39;Authorization: Bearer test-jwt-token-2024&#39; -H &#39;Accept: application/json, application/javascript, text/javascript, text/json&#39; -H &#39;X-Request-ID: cdd2a8e0-f01a-411a-b9d2-a86db80d8e5c&#39; -H &#39;X-Correlation-ID: corr-285e1754-8a5&#39; -H &#39;Idempotency-Key: a16ca22f-a3f0-4442-b8ca-9a9786a0a3a0&#39; -H &#39;Content-Type: application/json&#39; -d &#39;{
+    &quot;fromAccountId&quot;: 3,
+    &quot;toAccountId&quot;: 7,
+    &quot;amount&quot;: 500.0
+}&#39;
+</div>

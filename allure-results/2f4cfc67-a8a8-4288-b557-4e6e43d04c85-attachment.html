@@ -1,0 +1,28 @@
+<div>POST to http://localhost:8089/api/v1/users</div>
+
+<h4>Body</h4>
+<div>
+    <pre class="preformated-text">
+{
+    &quot;name&quot;: &quot;user_ef38b9d4&quot;,
+    &quot;email&quot;: &quot;user_ef38b9d4@test.com&quot;
+}    </pre>
+</div>
+
+<h4>Headers</h4>
+<div>
+        <div>Accept: application/json, application/javascript, text/javascript, text/json</div>
+        <div>X-Request-ID: ff12e2a3-a79a-4b30-ab36-9149c91c28f2</div>
+        <div>X-Correlation-ID: corr-e8a98cd3-e27</div>
+        <div>Content-Type: application/json</div>
+</div>
+
+
+
+<h4>Curl</h4>
+<div>
+curl -v -X POST &#39;http://localhost:8089/api/v1/users&#39; -H &#39;Accept: application/json, application/javascript, text/javascript, text/json&#39; -H &#39;X-Request-ID: ff12e2a3-a79a-4b30-ab36-9149c91c28f2&#39; -H &#39;X-Correlation-ID: corr-e8a98cd3-e27&#39; -H &#39;Content-Type: application/json&#39; -d &#39;{
+    &quot;name&quot;: &quot;user_ef38b9d4&quot;,
+    &quot;email&quot;: &quot;user_ef38b9d4@test.com&quot;
+}&#39;
+</div>
